@@ -1,0 +1,30 @@
+class Solution {
+    public Node flatten(Node head) {
+        Node temp = head;
+        while (temp !=null){
+            if (temp.child !=null){
+                Node next = temp.next;
+                Node child = temp.child;
+                Node tail = child;
+                while ( tail.next !=null) {
+                    tail = tail.next;
+                }
+                temp.next = child;
+                child.prev = temp;
+                tail.next = next;
+                if(next !=null) {
+                    next.prev = tail;
+                }
+                temp.child = null;
+                }
+                temp = temp.next;
+            }
+            return head;
+        }
+    }
+
+        
+    
+    
+
+    
